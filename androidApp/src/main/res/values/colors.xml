@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- sharedUI/theme/NamazimColors.Cream ile aynı. -->
+    <color name="namazim_cream">#FFF7F1E3</color>
+    <color name="namazim_leaf">#FF2F6B3A</color>
+    <!-- Geniş widget çerçevesi: yaprak yeşilinin açığı (süs; metin ya da durum taşımaz). -->
+    <color name="namazim_leaf_light">#FF7BA884</color>
+    <color name="namazim_drop">#FF4F7FA6</color>
+    <color name="namazim_text_secondary">#FF6F6556</color>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Seri widget'ı (G-026): 1×1'den 2×2'ye; içerik boyuta göre. Güncellemeler sahne widget'ıyla aynı alarmlardan.
+    Eklenince 2×1 hücre (G-218), sahne widget'ıyla aynı kareye yakın boyut; 1×1'e küçültülebilir (minResize).
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:description="@string/streak_widget_description"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:maxResizeHeight="180dp"
+    android:maxResizeWidth="180dp"
+    android:minWidth="110dp"
+    android:minHeight="100dp"
+    android:minResizeWidth="40dp"
+    android:minResizeHeight="40dp"
+    android:previewImage="@drawable/ic_fidan"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="2"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    tools:targetApi="s" />

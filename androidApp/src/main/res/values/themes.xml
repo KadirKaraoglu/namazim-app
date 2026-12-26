@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Compose çizene kadar pencere krem görünsün; beyaz parlama olmasın. -->
+    <style name="Theme.Namazim" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/namazim_cream</item>
+    </style>
+
+    <!-- Dönüm noktası: saydam pencere; zemini kutlama ekranı (Compose) çizer. -->
+    <style name="Theme.Namazim.Milestone" parent="Theme.Namazim">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

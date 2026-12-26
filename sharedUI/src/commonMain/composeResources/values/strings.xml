@@ -1,0 +1,368 @@
+<resources>
+    <string name="app_name">Namazım</string>
+
+    <!-- Dönüm noktası (G-217): üstte gün sayısı, altında dua; düğmede yalnızca ✓. Geliştirici kararı. -->
+    <string name="milestone_line">Allah'ım daim etsin</string>
+    <string name="milestone_check">✓</string>
+    <!-- ✓ düğmesinin TalkBack açıklaması -->
+    <string name="milestone_close">Kapat</string>
+
+    <!-- Konum (Ayar-Konum tasarımı; G-203, G-221, G-222) -->
+    <string name="location_title">Konum</string>
+    <string name="location_back">Geri</string>
+    <string name="location_current">Şu anki konum</string>
+    <string name="location_none">Henüz seçilmedi</string>
+    <string name="location_method">Vakitler Diyanet İşleri Başkanlığı yöntemiyle, ilçe merkezine göre hesaplanır. Diyanet'in yayımladığı vakitlerden zaman zaman 1 dakika ayrılabilir.</string>
+    <string name="location_find">Konumumu bul</string>
+    <string name="location_finding">Konum aranıyor…</string>
+    <string name="location_found">Bulunan ilçe: %1$s. Değiştirmek için listeden seçebilirsin.</string>
+    <string name="location_outside">Şimdilik yalnızca Türkiye'deki konumlar destekleniyor. Listeden Türkiye'de bir yer seçebilirsin.</string>
+    <string name="location_disabled">Telefonun konumu kapalı. Listeden seçebilirsin.</string>
+    <string name="location_unavailable">Konum bulunamadı. Listeden seçebilirsin.</string>
+    <string name="location_search">İl veya ilçe ara</string>
+    <string name="location_search_hint">ör. Kadıköy</string>
+    <string name="location_more_results">İlk %1$d sonuç gösteriliyor; aramayı uzatabilirsin.</string>
+    <string name="location_no_result">Bulunamadı. Aramayı kısaltabilir ya da ilini seçebilirsin.</string>
+    <string name="location_selected">Seçili</string>
+    <!-- G-225: Android yedeği açık olduğundan "hiçbir yere" denmez; yedek gizlilik politikasında yazar. -->
+    <string name="location_private">Konumun bu telefonda kalır; bize ya da başka bir uygulamaya gönderilmez.</string>
+    <string name="location_attribution">İl ve ilçe konumları: © OpenStreetMap katkıcıları (ODbL)</string>
+    <string name="location_change">Konumu değiştir</string>
+    <string name="location_changed_notice">Konum değişti: %1$s. Vakitler güncellendi.</string>
+
+    <!-- Ana ekran (docs/tasarim/stitch/01-ana-ekran, html/Ana-*) -->
+    <string name="home_settings">Ayarlar</string>
+    <string name="home_support">Destek</string>
+    <string name="home_prev_day">Önceki gün</string>
+    <string name="home_next_day">Sonraki gün</string>
+    <string name="home_back_to_today">Bugüne dön</string>
+    <string name="home_previous_days">Önceki günler</string>
+    <string name="home_longest_streak">En uzun seri: %1$d gün</string>
+    <plurals name="home_streak_days">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <!-- Kaydırınca üstte kalan şeritteki seri paneli (TalkBack) -->
+    <string name="home_streak_strip">Seri: %1$s</string>
+    <string name="home_streak_none">Seri</string>
+    <string name="home_pause_line">Fidan seni bekliyor</string>
+    <string name="home_pause_end">Döndüm</string>
+    <string name="home_scene_description">Vaktin sahnesi</string>
+    <!-- TalkBack: "… için iki kez dokunun" (G-233). -->
+    <string name="home_scene_mark">kıldım demek</string>
+
+    <!-- Vakit adları (CLAUDE.md, "Vakitler": sabah vakti "Sabah"; listede İmsak ve Güneş ayrı satır; cuma öğlesi "Cuma") -->
+    <string name="time_imsak">İmsak</string>
+    <string name="time_gunes">Güneş</string>
+    <string name="time_ogle">Öğle</string>
+    <string name="time_cuma">Cuma</string>
+    <string name="time_ikindi">İkindi</string>
+    <string name="time_aksam">Akşam</string>
+    <string name="time_yatsi">Yatsı</string>
+    <string name="prayer_sabah">Sabah</string>
+    <!-- Sahne yazısı: widget'la aynı -->
+    <string name="scene_remaining">%1$s · %2$d dk</string>
+    <!-- Uygulamada kalan süre vaktin tamamında görünür (G-231): bir saatten uzunsa saat biçimi. -->
+    <string name="scene_remaining_hours">%1$s · %2$d sa</string>
+    <string name="scene_remaining_hours_minutes">%1$s · %2$d sa %3$d dk</string>
+    <string name="scene_accepted">Allah kabul etsin</string>
+
+    <!-- İşaretlerin TalkBack açıklamaları -->
+    <string name="mark_on_time">%1$s: vaktinde kılındı, geri almak için dokun</string>
+    <string name="mark_kaza">%1$s: kaza olarak kılındı, geri almak için dokun</string>
+    <string name="mark_empty_now">%1$s: boş, kıldım demek için dokun</string>
+    <string name="mark_empty_late">%1$s: boş, kaza olarak işaretlemek için dokun</string>
+    <string name="mark_empty_later">%1$s: henüz girmedi</string>
+    <string name="mark_paused">%1$s: sessiz gün</string>
+    <string name="history_on_time">vaktinde</string>
+    <string name="history_kaza">kaza</string>
+    <string name="history_empty">boş</string>
+    <string name="history_paused">sessiz</string>
+
+    <!-- Tarihler: "15 Ekim Perşembe", takvimde "14 Eki" -->
+    <string-array name="months">
+        <item>Ocak</item><item>Şubat</item><item>Mart</item><item>Nisan</item><item>Mayıs</item><item>Haziran</item>
+        <item>Temmuz</item><item>Ağustos</item><item>Eylül</item><item>Ekim</item><item>Kasım</item><item>Aralık</item>
+    </string-array>
+    <string-array name="months_short">
+        <item>Oca</item><item>Şub</item><item>Mar</item><item>Nis</item><item>May</item><item>Haz</item>
+        <item>Tem</item><item>Ağu</item><item>Eyl</item><item>Eki</item><item>Kas</item><item>Ara</item>
+    </string-array>
+    <string-array name="weekdays">
+        <item>Pazartesi</item><item>Salı</item><item>Çarşamba</item><item>Perşembe</item><item>Cuma</item>
+        <item>Cumartesi</item><item>Pazar</item>
+    </string-array>
+    <string name="date_long">%1$d %2$s %3$s</string>
+    <string name="date_short">%1$d %2$s</string>
+
+    <!-- İlk açılış (html/Ilk-1..5; G-116, G-196, G-221). Her adım geçilebilir; hedef/seviye sorulmaz. -->
+    <string name="onb_skip">Geç</string>
+    <string name="onb_continue">Devam</string>
+    <string name="onb_steps">Adım %1$d / %2$d</string>
+    <string name="onb_slogan">Mevsimler değişir,\nnamaz kalır.</string>
+    <string name="onb_intro">Ana ekranındaki küçük fidan vakitleri gösterir. Kıldığında tek dokunuşla söylersin; fidan sulanır.</string>
+    <string name="onb_start">Başla</string>
+    <string name="onb_location_title">Nerede kılıyorsun?</string>
+    <string name="onb_location_text">Vakitler ilçene göre hesaplanır. Konumun bu telefonda kalır; bize ya da başka bir uygulamaya gönderilmez.</string>
+    <string name="onb_find_sub">Yaklaşık konum yeterli</string>
+    <string name="onb_list">Listeden seç</string>
+    <string name="onb_list_sub">İl ve ilçeni kendin seç</string>
+    <string name="onb_location_note">Şimdilik yalnızca Türkiye'deki konumlar destekleniyor.</string>
+    <string name="onb_streak_title">Gönül beşini de kılmak ister.</string>
+    <string name="onb_streak_question">Bir gün yetişemezsen, serin kaç vakitle devam etsin?</string>
+    <string name="onb_streak_caption">%1$d vakit kıldığın gün serin sürer</string>
+    <string name="onb_streak_later">İstediğin zaman ayarlardan değiştirebilirsin.</string>
+    <string name="onb_alarm_title">Fidan vaktinde değişsin</string>
+    <string name="onb_alarm_text">İki küçük ayar, widget'ın tam zamanında değişmesini sağlar. Bildirim göndermez, ses çıkarmaz.</string>
+    <string name="onb_alarm_card">1 · Alarm izni</string>
+    <string name="onb_alarm_card_text">Android'in "Alarmlar ve hatırlatıcılar" izni. Vermezsen de çalışır; değişimler birkaç dakika gecikebilir.</string>
+    <string name="onb_alarm_give">İzin ver</string>
+    <string name="onb_alarm_ok">İzin verildi</string>
+    <string name="onb_battery_card">2 · Pil ayarı</string>
+    <string name="onb_battery_open">Pil ayarlarını aç</string>
+    <!-- Pil rehberi (G-195: Samsung adımı S20 FE'de doğrulandı; Xiaomi ve diğerleri kapalı testte doğrulanacak) -->
+    <string name="battery_guide_samsung">Samsung telefonunda: Ayarlar › Pil › Arka plan kullanım sınırları › "Hiç otomatik uykuya geçirilmeyen uygulamalar" › Namazım'ı ekle.</string>
+    <string name="battery_guide_xiaomi">Xiaomi telefonunda: Ayarlar › Uygulamalar › Uygulamaları yönet › Namazım › Pil tasarrufu › "Kısıtlama yok".</string>
+    <string name="battery_guide_huawei">Huawei/Honor telefonunda: Ayarlar › Pil › Uygulama başlatma › Namazım › otomatik yönetimi kapat, "Arka planda çalıştır"ı aç.</string>
+    <string name="battery_guide_oppo">Oppo/Realme/OnePlus telefonunda: Ayarlar › Pil › Uygulama pil yönetimi › Namazım › "Arka planda etkinliğe izin ver".</string>
+    <string name="battery_guide_other">Telefonunda: Ayarlar › Uygulamalar › Namazım › Pil › "Kısıtlanmamış".</string>
+    <string name="onb_widget_title">Fidanı ana ekranına ekle</string>
+    <string name="onb_widget_text">Namazım'ın asıl yeri ana ekranın. Kıldığında widget'a bir kez dokunman yeter.</string>
+    <string name="onb_widget_add">Widget'ı ekle</string>
+    <string name="onb_widget_manual">Ana ekranında boş bir yere basılı tut › Widget'lar › Namazım'ı seç ve ekranına yerleştir.</string>
+    <string name="onb_widget_preview">Ana ekran örneği: Namazım widget'ı, %1$s</string>
+    <string name="onb_later">Sonra</string>
+    <string name="onb_done">Tamam</string>
+    <string name="scene_setup">Kurulum için dokun</string>
+
+    <!-- Ayarlar (html/Ayarlar; G-143: her satır kendi sayfasını açar). "Hedef", "seviye" yazılmaz. -->
+    <string name="settings_group_basic">Temel</string>
+    <string name="settings_group_widget">Widget</string>
+    <string name="settings_group_advanced">Gelişmiş</string>
+    <string name="settings_group_data">Veri</string>
+    <string name="settings_group_support">Destek</string>
+    <!-- Namazım+ (G-137..G-141, G-228). -->
+    <string name="app_name_plus">Namazım+</string>
+    <string name="support_title">Destek</string>
+    <string name="support_row">Namazım+</string>
+    <string name="support_soon">Yakında</string>
+    <string name="support_text">Namazım ücretsizdir, reklamsızdır ve öyle kalacak. Namazım+ hiçbir özelliği değiştirmez; uygulama herkes için aynıdır. Namazım+ bir destektir; tek fark, uygulamada adın Namazım+ olarak görünmesidir.</string>
+    <string name="support_soon_title">Namazım+ yakında</string>
+    <string name="support_soon_text">Namazım ücretsizdir, reklamsızdır ve öyle kalacak. Uygulamaya destek olabileceğin Namazım+ yakında burada olacak.</string>
+    <string name="support_unavailable">Şu anda Google Play'e ulaşılamıyor. Biraz sonra yeniden dene.</string>
+    <string name="support_monthly">Aylık destek</string>
+    <string name="support_monthly_text">İptal edene kadar her ay yenilenir.</string>
+    <string name="support_monthly_price">%1$s / ay</string>
+    <string name="support_one_month">Bir aylık destek</string>
+    <string name="support_one_month_text">Tek seferlik, yenilenmez.</string>
+    <string name="support_buy">Namazım+ ol</string>
+    <string name="support_thanks">Desteğin için teşekkürler</string>
+    <string name="support_manage">Aboneliği yönet</string>
+    <string name="support_footer">Ödemeler Google Play üzerinden yapılır.</string>
+    <string name="settings_group_about">Hakkında</string>
+    <string name="settings_on">Açık</string>
+    <string name="settings_off">Kapalı</string>
+    <string name="settings_streak_tolerance">Seri hoşgörüsü</string>
+    <string name="settings_streak_tolerance_value">%1$d vakit</string>
+    <string name="settings_streak_widget">Widget'ta seri</string>
+    <string name="settings_streak_widget_switch">Seri sayısını göster</string>
+    <string name="settings_streak_widget_text">Sahne widget'ının sağ üst köşesinde küçük bir fidan ve serinin gün sayısı görünür. Seri 0 iken görünmez.</string>
+    <string name="settings_vibration">Titreşim</string>
+    <string name="settings_widget_text">Widget yazısı</string>
+    <string name="settings_widget_text_standard">Standart</string>
+    <string name="settings_widget_text_large">Büyük yazı</string>
+    <string name="settings_widget_text_large_short">Büyük</string>
+    <string name="settings_widget_text_large_text">Widget'taki vakit yazısı ve "Allah kabul etsin" daha büyük görünür. Dar widget'ta sığmazsa yine küçülür.</string>
+    <string name="settings_widget_text_bg">Yazının arkasına koyu zemin</string>
+    <string name="settings_widget_text_bg_short">Koyu zemin</string>
+    <string name="settings_widget_text_bg_text">Yazının arkasına yarı saydam koyu bir zemin gelir; açık ve karlı sahnelerde yazı daha kolay okunur.</string>
+    <string name="settings_vibration_switch">Kıldım titreşimi</string>
+    <!-- Bildirim çubuğunda vakit (G-231) -->
+    <string name="onb_status_text">Widget'ı göremediğin anlar için vakit ve kalan süre bildirim çubuğunda sessizce durabilir. Ses ve uyarı yok; istediğinde Ayarlar'dan kapatırsın.</string>
+    <string name="onb_status_turn_on">Aç</string>
+    <string name="onb_status_on">Açık</string>
+    <string name="settings_status">Bildirim çubuğunda vakit</string>
+    <string name="settings_status_switch">Vakti bildirim çubuğunda göster</string>
+    <string name="settings_status_text">Widget'ı göremediğin zamanlar için: o anki vakit ve kalan süre bildirim çubuğunda durur (ör. "Öğle · 1 sa 20 dk"). Ses, titreşim ya da uyarı yoktur; satır dakika dakika sessizce güncellenir. Kıldığında "Allah kabul etsin" ve sıradaki vakit yazar. Dokununca uygulama açılır. Özel hâlde görünmez.</string>
+    <string name="settings_status_blocked">Namazım'ın bildirimleri kapalı olduğu için satır görünmüyor. Açmak için bildirim ayarlarına git.</string>
+    <string name="settings_status_open">Bildirim ayarlarını aç</string>
+    <string name="settings_status_swipe">Satırı kaydırınca</string>
+    <string name="settings_status_fixed">Hep dursun</string>
+    <string name="settings_status_fixed_text">Kaydırınca gitmez; vakit hep bildirim çubuğunda görünür.</string>
+    <string name="settings_status_dismissible">Kaydırınca gitsin</string>
+    <string name="settings_status_dismissible_text">Kaydırınca kaybolur. Bir vaktin son %1$d dakikasında sessizce geri gelir; o vakti kıldıysan gelmez.</string>
+    <string name="settings_vibration_text">Widget'a dokunup kıldım dediğinde kısa bir titreşim olur; sayı çarkını çevirirken de hafifçe tıklar.</string>
+    <!-- Özel hâl (stitch/02-ozel-hal; G-144..G-149, G-191: "?" simgesi yok). Metinler nötr. -->
+    <string name="special_title">Özel hâl</string>
+    <string name="special_text">Hayız ve lohusalık dönemleri için. Bu günlerde serin donar, takvimde sessiz görünür. Ana ekranda sebep yazmaz.</string>
+    <string name="special_not_for">Yolculuk ve hastalıkta namaz düşmediği için bu dönemler için değildir.</string>
+    <string name="special_question">Kaç gün sonra döneceksin?</string>
+    <string name="special_days_unit">gün</string>
+    <plurals name="special_days_a11y">
+        <item quantity="one">%1$d gün</item>
+        <item quantity="other">%1$d gün</item>
+    </plurals>
+    <string name="special_note">Süre dolunca kendiliğinden biter. Ana ekrandan erken dönebilirsin.</string>
+    <string name="special_start">Başlat</string>
+    <string name="special_active">Özel hâl açık</string>
+    <string name="special_active_until">%1$s sabahı kendiliğinden biter.</string>
+
+    <!-- Widget grubu (html/Ayarlar, Ayar-Pil, Ayar-Zamanlama) -->
+    <string name="settings_widget_add">Widget'ı ekle</string>
+    <string name="settings_alarm">Alarm izni</string>
+    <string name="settings_alarm_on">Verildi</string>
+    <string name="settings_alarm_off">Verilmedi</string>
+    <string name="settings_battery">Pil rehberi</string>
+    <string name="settings_timing">Zamanlama sağlığı</string>
+    <string name="settings_timing_good">İyi</string>
+    <string name="settings_timing_late">Bazen geç</string>
+    <string name="settings_timing_none">Kayıt yok</string>
+    <string name="widget_add_title">Widget'ı ekle</string>
+    <string name="widget_add_text">Hangisini istersen ekleyebilirsin; birden fazla eklersen hepsi aynı vakti gösterir.</string>
+    <string name="widget_add_button">Ekle</string>
+    <string name="widget_kind_scene">Namazım</string>
+    <string name="widget_kind_scene_text">Vaktin sahnesi ve fidan. Kıldığında bir kez dokunman yeter.</string>
+    <string name="widget_kind_streak">Namazım – Seri</string>
+    <string name="widget_kind_streak_text">Küçük ve sade: serin ve bugünün beş vakti.</string>
+    <string name="widget_kind_wide">Namazım – Geniş</string>
+    <string name="widget_kind_wide_text">Sahne ve seri yan yana, uzun bir şeritte.</string>
+    <string name="widget_kind_combined">Namazım – Sahne ve Seri</string>
+    <string name="widget_kind_combined_text">Vakit kılınana kadar sahne, kılınınca serin.</string>
+    <string name="widget_add_manual">Telefonun widget eklemeyi doğrudan desteklemiyor. Ana ekranında boş bir yere basılı tut › Widget'lar › Namazım'ı seç ve ekranına yerleştir.</string>
+    <string name="battery_title">Pil ayarı</string>
+    <string name="battery_text">Bazı telefonlar pil tasarrufu için uygulamaları uyutur; o zaman fidan vaktinde değişmeyebilir. Bir kez ayarlaman yeterli.</string>
+    <string name="battery_device">Telefonun: %1$s</string>
+    <string name="battery_note">Menü adları Android sürümüne göre biraz farklı olabilir.</string>
+    <string name="battery_others">Başka telefonlar</string>
+    <string-array name="battery_steps_samsung">
+        <item>Ayarlar › Pil › Arka plan kullanım sınırları'nı aç.</item>
+        <item>"Hiç otomatik uykuya geçirilmeyen uygulamalar" listesine dokun.</item>
+        <item>Namazım'ı ekle.</item>
+    </string-array>
+    <string-array name="battery_steps_xiaomi">
+        <item>Ayarlar › Uygulamalar › Uygulamaları yönet › Namazım'ı aç.</item>
+        <item>Pil tasarrufu'na dokun.</item>
+        <item>"Kısıtlama yok"u seç.</item>
+    </string-array>
+    <string-array name="battery_steps_huawei">
+        <item>Ayarlar › Pil › Uygulama başlatma'yı aç.</item>
+        <item>Namazım'da otomatik yönetimi kapat.</item>
+        <item>"Arka planda çalıştır"ı aç.</item>
+    </string-array>
+    <string-array name="battery_steps_oppo">
+        <item>Ayarlar › Pil › Uygulama pil yönetimi'ni aç.</item>
+        <item>Namazım'a dokun.</item>
+        <item>"Arka planda etkinliğe izin ver"i aç.</item>
+    </string-array>
+    <string-array name="battery_steps_other">
+        <item>Ayarlar › Uygulamalar › Namazım'ı aç.</item>
+        <item>Pil'e dokun.</item>
+        <item>"Kısıtlanmamış"ı seç.</item>
+    </string-array>
+    <string name="battery_brand_samsung">Samsung</string>
+    <string name="battery_brand_xiaomi">Xiaomi, Redmi, POCO</string>
+    <string name="battery_brand_huawei">Huawei, Honor</string>
+    <string name="battery_brand_oppo">Oppo, Realme, OnePlus</string>
+    <string name="battery_brand_other">Diğer telefonlar</string>
+    <string name="timing_title">Zamanlama sağlığı</string>
+    <string name="timing_good">Widget vaktinde değişiyor</string>
+    <string name="timing_late">Widget bazen geç değişiyor</string>
+    <string name="timing_none">Henüz kayıt yok</string>
+    <string name="timing_summary">Son 7 gün · %1$d geçişin %2$d'i zamanında</string>
+    <string name="timing_none_text">Widget ana ekrandayken her geçiş burada görünür.</string>
+    <string name="timing_late_hint">Pil ayarı genellikle bunu çözer.</string>
+    <string name="timing_by_day">Gün gün</string>
+    <plurals name="timing_day_count">
+        <item quantity="one">%1$d geçiş</item>
+        <item quantity="other">%1$d geçiş</item>
+    </plurals>
+    <string name="timing_day_ok">Zamanında</string>
+    <string name="timing_day_none">Kayıt yok</string>
+    <plurals name="timing_day_late">
+        <item quantity="one">%1$d tanesi %2$d dk geç</item>
+        <item quantity="other">%1$d tanesi en çok %2$d dk geç</item>
+    </plurals>
+    <string name="timing_private">Bu kayıt yalnızca telefonunda durur ve 7 gün sonra silinir.</string>
+
+    <!-- Gelişmiş (html/Ayar-Gelismis; G-029, G-035) -->
+    <string name="settings_advanced">Hesaplama ve düzeltmeler</string>
+    <string name="advanced_title">Gelişmiş</string>
+    <string name="advanced_method">Hesaplama yöntemi</string>
+    <string name="advanced_default">Varsayılan</string>
+    <string name="method_diyanet">Diyanet İşleri Başkanlığı</string>
+    <string name="method_diyanet_short">Diyanet</string>
+    <string name="method_mwl">Müslüman Dünya Birliği</string>
+    <string name="method_isna">ISNA (Kuzey Amerika)</string>
+    <string name="method_egyptian">Mısır Genel Araştırma Kurumu</string>
+    <string name="method_karachi">Karaçi İslami Bilimler Üniversitesi</string>
+    <string name="method_umm_al_qura">Ümmü'l-Kurâ (Mekke)</string>
+    <string name="advanced_adjustments">Vakit düzeltmeleri</string>
+    <string name="advanced_minutes">%1$s dk</string>
+    <string name="advanced_minus">%1$s bir dakika geri</string>
+    <string name="advanced_plus">%1$s bir dakika ileri</string>
+    <string name="advanced_note">Bulunduğun yerin camisiyle küçük farklar varsa her vakti ±30 dakikaya kadar kaydırabilirsin.</string>
+    <!-- Yedekleme ve veri (html/Ayar-Yedekleme; G-152, G-154) -->
+    <string name="settings_backup">Yedekleme ve veri</string>
+    <string name="backup_how">Yedeğin nasıl çalışır?</string>
+    <string name="backup_how_text">Serin, takvimin ve ayarların Android'in kendi yedeğiyle Google hesabına yedeklenir; telefonunda ekran kilidi varsa yedek onunla şifrelenir. Biz bu verileri hiçbir zaman görmeyiz.</string>
+    <string name="backup_new_phone">Yeni telefona geçerken</string>
+    <string-array name="backup_steps">
+        <item>Yeni telefonu kurarken "Verileri kopyala" ya da "Yedekten geri yükle" seçeneğini seç.</item>
+        <item>Aynı Google hesabıyla giriş yap ve Namazım'ı yükle.</item>
+        <item>Uygulamayı açtığında serin ve takvimin yerinde olur.</item>
+        <item>Widget'ı ana ekrana yeniden ekle (Ayarlar → Widget'ı ekle); widget'lar yedekle taşınmaz.</item>
+    </string-array>
+    <string name="backup_open">Android yedek ayarlarını aç</string>
+    <string name="delete_all">Tüm verilerimi sil</string>
+    <string name="delete_all_sub">Kayıtlar, seri ve ayarlar silinir</string>
+    <string name="delete_title">Tüm verilerini sil</string>
+    <string name="delete_text">Namaz kayıtların, serin, takvimin, özel hâl günlerin, konumun ve ayarların bu telefondan silinir. Bu işlem geri alınamaz. Uygulama ilk açılışa döner.</string>
+    <string name="delete_backup_note">Google yedeğindeki eski kopya, Android bir sonraki yedeği aldığında yenisiyle değişir.</string>
+    <string name="delete_confirm">Evet, hepsini sil</string>
+    <string name="delete_cancel">Vazgeç</string>
+    <!-- Geri bildirim (html/Ayar-GeriBildirim; G-128..G-131, G-223) -->
+    <string name="settings_feedback">Geri bildirim</string>
+    <string name="feedback_question">Ne hakkında yazmak istersin?</string>
+    <string name="feedback_bug">Hata</string>
+    <string name="feedback_time">Vakit yanlış</string>
+    <string name="feedback_idea">Öneri</string>
+    <string name="feedback_other">Diğer</string>
+    <string name="feedback_timing">Zamanlama ve hata kaydını ekle</string>
+    <string name="feedback_timing_sub">Widget geç değişiyorsa ya da uygulama beklendiği gibi çalışmıyorsa sorunu bulmamıza yardım eder.</string>
+    <string name="feedback_info">E-posta uygulaman açılır. Sürüm, Android sürümü ve telefon modeli e-postanın altına eklenir; göndermeden önce görebilir, silebilirsin. Namaz kayıtların asla eklenmez.</string>
+    <string name="feedback_preview">E-postanın altına eklenecekler</string>
+    <string name="feedback_write">E-posta yaz</string>
+    <string name="feedback_rate">Play'de değerlendir</string>
+    <!-- İlk sürümde geri bildirim yalnızca Play'den (G-229). -->
+    <string name="feedback_play_text">Görüşlerini, önerilerini ve karşılaştığın sorunları Google Play'deki yorumunla iletebilirsin; hepsini okuyoruz.</string>
+    <string name="feedback_play_note">Yorumlar herkese açıktır: adını, e-posta adresini ya da başka kişisel bilgilerini yazma.</string>
+    <string name="feedback_play_button">Google Play'de yorum yaz</string>
+    <string name="feedback_no_mail">Telefonda e-posta uygulaması bulunamadı.</string>
+    <string name="feedback_subject">Namazım – %1$s</string>
+    <string name="feedback_body_hint">(Mesajını buraya yaz)</string>
+    <string name="feedback_line_version">Sürüm: %1$s</string>
+    <string name="feedback_line_android">Android: %1$s</string>
+    <string name="feedback_line_model">Telefon: %1$s</string>
+    <string name="feedback_line_district">İlçe: %1$s</string>
+    <string name="feedback_line_method">Yöntem: %1$s</string>
+    <string name="feedback_line_timing_count">Zamanlama kaydı: %1$d satır</string>
+    <string name="feedback_line_timing">Zamanlama kaydı (planlanan → gecikme):</string>
+    <string name="feedback_line_errors_count">Hata kaydı: %1$d satır</string>
+    <string name="feedback_line_errors">Hata kaydı (zaman · yer · ayrıntı):</string>
+    <!-- Hakkında (html/Ayar-Hakkinda; G-222) -->
+    <string name="settings_about">Hakkında</string>
+    <string name="about_version">Sürüm %1$s</string>
+    <string name="about_privacy">Gizlilik politikası</string>
+    <string name="about_licenses">Lisanslar</string>
+    <string name="about_districts">İl ve ilçe listesi (OpenStreetMap)</string>
+    <string name="about_offline">Bu uygulama internete bağlanmaz. Reklam, hesap ve analitik yoktur. Verilerin telefonunda ve kendi Google yedeğinde durur; bize gönderilmez.</string>
+    <string name="about_method">Vakitler Diyanet İşleri Başkanlığı yöntemiyle, ilçe merkezine göre hesaplanır. Diyanet'in yayımladığı vakitlerden zaman zaman 1 dakika ayrılabilir.</string>
+    <string name="about_not_affiliated">Namazım, Diyanet İşleri Başkanlığı ile bağlantılı değildir.</string>
+    <string name="licenses_title">Lisanslar</string>
+    <string name="licenses_data">Veri</string>
+    <string name="licenses_osm">İl ve ilçe konumları: © OpenStreetMap katkıcıları. Open Database License (ODbL) ile lisanslıdır; openstreetmap.org/copyright</string>
+    <string name="licenses_font">Yazı tipi</string>
+    <string name="licenses_lora">Lora – Copyright 2011 The Lora Project Authors. SIL Open Font License 1.1.</string>
+    <string name="licenses_libraries">Kütüphaneler</string>
+    <string name="licenses_show">Lisans metnini göster</string>
+</resources>

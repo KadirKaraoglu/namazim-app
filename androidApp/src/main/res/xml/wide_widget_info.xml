@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Geniş widget (G-219): kare sahne + seri. Eklenince 4×1 hücre (Samsung 5×5 ızgarada ≈ 248 × 108 dp).
+    Samsung widget'ı en az minResize'dan hesapladığı hücre sayısında açar (başlatıcı günlüğünde minSpan): 80 dp
+    yükseklik 2 satır sayılıp widget 3×2 / 4×2 açılıyordu; 60 dp ile 1 satır. Önizleme yatay
+    (tools/gorseller/genis_onizleme.py), widget listesinde gerçek görünüş. Güncellemeler diğer widget'larla aynı
+    alarmlardan.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:description="@string/wide_widget_description"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:minWidth="240dp"
+    android:minHeight="100dp"
+    android:minResizeWidth="180dp"
+    android:minResizeHeight="60dp"
+    android:previewImage="@drawable/widget_genis_onizleme"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    tools:targetApi="s" />

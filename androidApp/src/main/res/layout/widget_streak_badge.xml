@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sahne widget'ında seri rozeti (G-216): beyaz fidan + sayı, ana yazıyla aynı gölge. TalkBack açıklaması kökte. -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/streak_badge"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:drawablePadding="2dp"
+    android:drawableStart="@drawable/ic_fidan_white"
+    android:fontFamily="sans-serif-medium"
+    android:gravity="center_vertical"
+    android:importantForAccessibility="no"
+    android:maxLines="1"
+    android:shadowColor="#E6000000"
+    android:shadowDx="0"
+    android:shadowDy="1"
+    android:shadowRadius="6"
+    android:textColor="#FFFFFFFF"
+    android:textSize="14sp" />

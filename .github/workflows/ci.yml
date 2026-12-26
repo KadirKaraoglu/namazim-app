@@ -1,0 +1,51 @@
+# Her push ve pull request'te: iş mantığı testleri, kod biçimi, statik analiz, Android Lint, debug derleme (G-170).
+name: CI
+
+on:
+  # main'e push ve PR'lar; PR dalındaki her push'ta iş iki kez çalışmasın.
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: zulu
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Testler, kapsam, ktlint, detekt, Android Lint, debug derleme
+        run: >
+          ./gradlew
+          :sharedLogic:testAndroidHostTest
+          :sharedLogic:jvmTest
+          :sharedLogic:koverVerify
+          ktlintCheck
+          detekt
+          :androidApp:lintDebug
+          :androidApp:assembleDebug
+          --continue
+
+      - name: Namazım+ ve e-posta açıkken derleme (yalnızca denetim; yayımlanmaz, G-228, G-229)
+        run: ./gradlew -Pnamazim.plus=true -Pnamazim.email=true :androidApp:compileDebugKotlin
+
+      - name: Raporları sakla
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raporlar
+          path: |
+            **/build/reports/
+            **/build/test-results/
+          retention-days: 7

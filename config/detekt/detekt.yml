@@ -1,0 +1,10 @@
+# Varsayılan detekt kurallarının üzerine yalnızca gerekenler.
+naming:
+  FunctionNaming:
+    # Compose fonksiyonları büyük harfle başlar.
+    ignoreAnnotated:
+      - Composable
+complexity:
+  TooManyFunctions:
+    # Bir arayüzü uygulayan sınıfın boyutu arayüzce belirlenir (ör. AndroidSystemSetup).
+    ignoreOverridden: true

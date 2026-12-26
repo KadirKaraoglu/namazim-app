@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yalnızca debug: geliştirici ekranı ayrı bir başlatıcı simgesiyle açılır (G-067). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <activity
+            android:name=".DevActivity"
+            android:exported="true"
+            android:label="@string/dev_label"
+            android:taskAffinity="com.kadir.namazim.dev">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Geniş widget çerçevesi: açık yaprak yeşili, sabit yuvarlak köşe (Android 12 öncesi; 12+'da sistem köşesi kırpar). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/namazim_leaf_light" />
+    <corners android:radius="16dp" />
+</shape>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Widget yazısının arkasındaki koyu zemin (ek erişilebilirlik, G-092; ayarlardan açılır): açık ve karlı
+    sahnelerde yazı okunsun diye yarı saydam koyu kahve-gri (kırmızı yok). Cihazda deneniyor (A-003).
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#99231E1A" />
+    <corners android:radius="10dp" />
+</shape>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ayarlar: gelişmiş</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Lora:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.h{font-family:var(--hf),Georgia,serif;font-weight:500;margin:0}
+.ib{width:48px;height:48px;border:0;background:none;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#3B342C;padding:0}
+.gl{margin:8px 8px 0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6F6556}
+.row{display:flex;align-items:center;min-height:58px;padding:0 10px 0 20px;border-bottom:1px solid #EFE7D6;font-size:16px}
+.row:last-child{border-bottom:0}
+.sp{width:44px;height:44px;border-radius:22px;border:1px solid #E8DFCB;background:#F7F1E3;color:#3B342C;font:500 20px system-ui,-apple-system,"Segoe UI",sans-serif;padding:0;cursor:pointer}
+.vv{width:64px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F1E3; color: #3B342C; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; padding: 6px 16px 24px; display: flex; flex-direction: column; gap: 10px; --hf: {{hf}};">
+<div style="display: flex; align-items: center; gap: 4px; height: 60px;">
+<a class="ib" href="Ayarlar.dc.html" aria-label="Geri"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<p class="h" style="font-size: 24px;">Gelişmiş</p>
+</div>
+<p class="gl">Hesaplama yöntemi</p>
+<a href="#" style="display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 18px 0 20px; background: #FBF7EE; border: 1px solid #E8DFCB; border-radius: 20px; color: #3B342C; text-decoration: none;">
+<span style="display: flex; flex-direction: column; gap: 2px;"><span style="font-size: 16px;">Diyanet İşleri Başkanlığı</span><span style="font-size: 13px; color: #6F6556;">Varsayılan, yurt dışında da</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A89C88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a>
+<p class="gl" style="margin-top: 14px;">Vakit düzeltmeleri</p>
+<div style="background: #FBF7EE; border: 1px solid #E8DFCB; border-radius: 24px; overflow: hidden;">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<div class="row">
+<span style="flex-grow: 1;">{{r.n}}</span>
+<button class="sp" aria-label="{{r.n}} bir dakika geri" onClick="{{r.dec}}">−</button>
+<span class="vv" style="{{r.st}}">{{r.v}}</span>
+<button class="sp" aria-label="{{r.n}} bir dakika ileri" onClick="{{r.inc}}">+</button>
+</div>
+</sc-for>
+</div>
+<p style="margin: 4px 8px 0; font-size: 13px; line-height: 1.5; color: #6F6556;">Bulunduğun yerin camisiyle küçük farklar varsa her vakti ±30 dakikaya kadar kaydırabilirsin.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"baslik":{"editor":"enum","options":["Lora","Fraunces"],"default":"Lora"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p) { super(p); this.state = { a: [0, 0, 0, 2, 0, 0] }; }
+renderVals() {
+const a = this.state.a;
+const set = (i, d) => () => { const n = a.slice(); n[i] = Math.max(-30, Math.min(30, n[i] + d)); this.setState({ a: n }); };
+const rows = ['İmsak', 'Güneş', 'Öğle', 'İkindi', 'Akşam', 'Yatsı'].map((n, i) => ({
+n, v: (a[i] > 0 ? '+' : '') + a[i] + ' dk',
+st: a[i] === 0 ? 'color: #6F6556;' : 'color: #2F6B3A; font-weight: 600;',
+dec: set(i, -1), inc: set(i, 1)
+}));
+return { hf: (this.props.baslik ?? 'Lora') === 'Fraunces' ? "'Fraunces'" : "'Lora'", rows };
+}
+}
+</script>
+</body>
+</html>

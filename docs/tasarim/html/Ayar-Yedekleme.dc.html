@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ayarlar: yedekleme ve veri</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Lora:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.h{font-family:var(--hf),Georgia,serif;font-weight:500;margin:0}
+.ib{width:48px;height:48px;border:0;background:none;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#3B342C;padding:0}
+.card{background:#FBF7EE;border:1px solid #E8DFCB;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.st{display:flex;gap:12px;font-size:15px;line-height:1.5}
+.nm{width:26px;height:26px;border-radius:13px;background:#E3EDD9;color:#2F6B3A;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ln{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:0 18px 0 20px;border-radius:20px;background:#FBF7EE;border:1px solid #E8DFCB;color:#3B342C;text-decoration:none;font-size:16px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F1E3; color: #3B342C; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; padding: 6px 16px 24px; display: flex; flex-direction: column; gap: 14px; --hf: {{hf}};">
+<div style="display: flex; align-items: center; gap: 4px; height: 60px;">
+<a class="ib" href="Ayarlar.dc.html" aria-label="Geri"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<p class="h" style="font-size: 24px;">Yedekleme ve veri</p>
+</div>
+<div class="card">
+<p class="h" style="font-size: 19px;">Yedeğin nasıl çalışır?</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #5E5446;">Serin, takvimin ve ayarların Android'in kendi yedeğiyle Google hesabına, ekran kilidinle şifrelenmiş olarak yedeklenir. Biz bu verileri hiçbir zaman görmeyiz.</p>
+</div>
+<div class="card">
+<p class="h" style="font-size: 19px;">Yeni telefona geçerken</p>
+<div class="st"><span class="nm">1</span><span>Yeni telefonu kurarken "Verileri kopyala" ya da "Yedekten geri yükle" seçeneğini seç.</span></div>
+<div class="st"><span class="nm">2</span><span>Aynı Google hesabıyla giriş yap ve Namazım'ı yükle.</span></div>
+<div class="st"><span class="nm">3</span><span>Uygulamayı açtığında serin ve takvimin yerinde olur.</span></div>
+</div>
+<a class="ln" href="#">Android yedek ayarlarını aç<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A89C88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+<div style="flex-grow: 1;"></div>
+<a class="ln" href="#" style="background: transparent;"><span>Tüm verilerimi sil<br><span style="font-size: 13px; color: #6F6556;">Kayıtlar, seri ve ayarlar silinir</span></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A89C88" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"baslik":{"editor":"enum","options":["Lora","Fraunces"],"default":"Lora"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return { hf: (this.props.baslik ?? 'Lora') === 'Fraunces' ? "'Fraunces'" : "'Lora'" }; }
+}
+</script>
+</body>
+</html>

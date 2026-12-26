@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Büyük widget yazısı (ek erişilebilirlik, G-092; ayarlardan açılır): widget_text.xml ile aynı, yalnızca
+    16sp → 9sp küçülür (normalde 13sp). Cihazda deneniyor (A-003).
+    Yazı kendi genişliğinde, bir çerçevenin içinde durur: koyu zemin açıkken (G-092) zemin yalnızca yazının
+    arkasına düşer. Sığmazsa çerçevenin genişliğine iner ve küçülür.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:importantForAccessibility="no">
+
+    <TextView
+        android:id="@+id/widget_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:autoSizeMaxTextSize="16sp"
+        android:autoSizeMinTextSize="9sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="start"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:shadowColor="#E6000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="6"
+        android:textColor="#FFFFFFFF"
+        android:textSize="16sp"
+        tools:ignore="SmallSp" />
+</FrameLayout>

@@ -1,0 +1,56 @@
+<resources>
+    <string name="app_name">Namazım</string>
+
+    <!-- Vakit adları (G-003, G-004) -->
+    <string name="prayer_sabah">Sabah</string>
+    <string name="prayer_ogle">Öğle</string>
+    <string name="prayer_cuma">Cuma</string>
+    <string name="prayer_ikindi">İkindi</string>
+    <string name="prayer_aksam">Akşam</string>
+    <string name="prayer_yatsi">Yatsı</string>
+
+    <!-- Sahne widget'ı -->
+    <string name="widget_label">Namazım</string>
+    <string name="widget_description">Fidan ve vaktin sahnesi</string>
+    <string name="widget_remaining">%1$s · %2$d dk</string>
+    <string name="widget_accepted">Allah kabul etsin</string>
+    <string name="widget_setup">Kurulum için dokun</string>
+    <string name="widget_error">Dokun</string>
+
+    <!-- Bildirim çubuğunda vakit (G-231): sessiz, kalıcı satır -->
+    <string name="status_channel">Vakit</string>
+    <string name="status_channel_description">Bildirim çubuğunda vakit ve kalan süre. Ses ve titreşim yok.</string>
+    <string name="status_remaining">%1$s · %2$d dk</string>
+    <string name="status_remaining_hours">%1$s · %2$d sa</string>
+    <string name="status_remaining_hours_minutes">%1$s · %2$d sa %3$d dk</string>
+    <string name="status_next">Sıradaki vakit: %1$s %2$s</string>
+
+    <!-- Seri widget'ı (G-026) -->
+    <string name="streak_widget_label">Namazım – Seri</string>
+    <string name="streak_widget_description">Serin ve bugünün vakitleri</string>
+    <string name="wide_widget_label">Namazım – Geniş</string>
+    <string name="wide_widget_description">Fidan, vaktin sahnesi ve serin</string>
+    <string name="combined_widget_label">Namazım – Sahne ve Seri</string>
+    <string name="combined_widget_description">Vakit kılınana kadar sahne, kılınınca serin</string>
+
+    <!-- TalkBack açıklamaları (widget) -->
+    <plurals name="widget_a11y_streak">
+        <item quantity="one">Seri %1$d gün.</item>
+        <item quantity="other">Seri %1$d gün.</item>
+    </plurals>
+    <string name="widget_a11y_streak_none">Namazım serisi.</string>
+    <plurals name="widget_a11y_today">
+        <item quantity="one">Bugün %1$d vakit işaretli.</item>
+        <item quantity="other">Bugün %1$d vakit işaretli.</item>
+    </plurals>
+    <string name="widget_a11y_prayer">%1$s vakti.</string>
+    <plurals name="widget_a11y_prayer_remaining">
+        <item quantity="one">%1$s vakti, %2$d dakika kaldı.</item>
+        <item quantity="other">%1$s vakti, %2$d dakika kaldı.</item>
+    </plurals>
+    <string name="widget_a11y_accepted">%1$s kılındı. Allah kabul etsin.</string>
+    <string name="widget_a11y_app">Namazım.</string>
+    <string name="widget_a11y_tap_mark">Kıldım demek için dokunun.</string>
+    <string name="widget_a11y_tap_open">Uygulamayı açmak için dokunun.</string>
+    <string name="widget_a11y_tap_setup">Kurulum için dokunun.</string>
+</resources>

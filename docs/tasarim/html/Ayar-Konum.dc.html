@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ayarlar: konum</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Lora:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.h{font-family:var(--hf),Georgia,serif;font-weight:500;margin:0}
+.ib{width:48px;height:48px;border:0;background:none;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#3B342C;padding:0}
+.it{display:flex;align-items:center;min-height:54px;padding:0 18px 0 20px;border-bottom:1px solid #EFE7D6;font-size:16px}
+.it:last-child{border-bottom:0}
+.sb{flex:1 1 0;min-height:48px;border-radius:16px;font:600 15px system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;align-items:center;justify-content:center;gap:8px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F1E3; color: #3B342C; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; padding: 6px 16px 24px; display: flex; flex-direction: column; gap: 14px; overflow: hidden; --hf: {{hf}};">
+<div style="display: flex; align-items: center; gap: 4px; height: 60px;">
+<a class="ib" href="Ayarlar.dc.html" aria-label="Geri"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<p class="h" style="font-size: 24px;">Konum</p>
+</div>
+<div style="padding: 18px 20px; background: #E3EDD9; border-radius: 24px; display: flex; flex-direction: column; gap: 4px;">
+<span style="font-size: 13px; color: #2F4A2F;">Şu anki konum</span>
+<p class="h" style="font-size: 22px; color: #22432A;">Üsküdar, İstanbul</p>
+<span style="font-size: 14px; color: #2F4A2F;">Vakitler ilçe merkezine göre hesaplanır.</span>
+</div>
+<div style="display: flex; gap: 10px;">
+<button class="sb" style="background: #2F6B3A; color: #FBF7EE; border: 0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>Konumumu bul</button>
+<button class="sb" style="background: #FBF7EE; color: #3B342C; border: 1px solid #E8DFCB;">Yurt dışı</button>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #6F6556;">İl veya ilçe ara
+<input type="search" placeholder="ör. Kadıköy" style="min-height: 50px; box-sizing: border-box; padding: 0 16px; border-radius: 16px; border: 1px solid #D9CFBA; background: #FBF7EE; font: 16px system-ui, -apple-system, 'Segoe UI', sans-serif; color: #3B342C;">
+</label>
+<p style="margin: 4px 8px 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6F6556;">İstanbul</p>
+<div style="background: #FBF7EE; border: 1px solid #E8DFCB; border-radius: 24px; overflow: hidden;">
+<sc-for list="{{ilceler}}" as="i" hint-placeholder-count="6">
+<div class="it">
+<span style="flex-grow: 1;">{{i.n}}</span>
+<sc-if value="{{i.s}}" hint-placeholder-val="{{false}}"><span style="color: #2F6B3A; display: flex;" role="img" aria-label="Seçili"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></sc-if>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.5; color: #6F6556; text-align: center;">Konumun yalnızca bu telefonda durur.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"baslik":{"editor":"enum","options":["Lora","Fraunces"],"default":"Lora"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+return {
+hf: (this.props.baslik ?? 'Lora') === 'Fraunces' ? "'Fraunces'" : "'Lora'",
+ilceler: ['Ümraniye', 'Üsküdar', 'Zeytinburnu', 'Beykoz', 'Kadıköy'].map((n) => ({ n, s: n === 'Üsküdar' }))
+};
+}
+}
+</script>
+</body>
+</html>

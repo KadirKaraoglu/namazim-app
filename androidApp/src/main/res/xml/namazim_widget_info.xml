@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Sahne widget'ı: eklenince 2×1 hücre, yeniden boyutlandırılabilir (G-218). Samsung ızgaralarında hücreler dar ve
+    uzun (5×5'te ≈ 62 × 108 dp), 2×1 kareye en yakın boyut; 2×2 uzun dikdörtgen açılıyordu.
+    targetCell*: Android 12+; öncesinde minWidth/minHeight (110 × 100 dp) aynı boyuta denk gelir.
+    updatePeriodMillis = 0: güncellemeleri alarm planlayıcı yapar (7. adım), sistemin 30 dk'lık yoklaması değil.
+-->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:description="@string/widget_description"
+    android:initialLayout="@layout/glance_default_loading_layout"
+    android:minWidth="110dp"
+    android:minHeight="100dp"
+    android:minResizeWidth="60dp"
+    android:minResizeHeight="60dp"
+    android:previewImage="@drawable/widget_onizleme"
+    android:resizeMode="horizontal|vertical"
+    android:targetCellWidth="2"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="0"
+    android:widgetCategory="home_screen"
+    tools:targetApi="s" />

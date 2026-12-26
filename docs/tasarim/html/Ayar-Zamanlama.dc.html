@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Ayarlar: zamanlama sağlığı</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&amp;family=Lora:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.h{font-family:var(--hf),Georgia,serif;font-weight:500;margin:0}
+.ib{width:48px;height:48px;border:0;background:none;border-radius:24px;display:flex;align-items:center;justify-content:center;color:#3B342C;padding:0}
+.row{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 18px 0 20px;border-bottom:1px solid #EFE7D6;font-size:15px}
+.row:last-child{border-bottom:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F7F1E3; color: #3B342C; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; padding: 6px 16px 24px; display: flex; flex-direction: column; gap: 14px; --hf: {{hf}};">
+<div style="display: flex; align-items: center; gap: 4px; height: 60px;">
+<a class="ib" href="Ayarlar.dc.html" aria-label="Geri"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+<p class="h" style="font-size: 24px;">Zamanlama sağlığı</p>
+</div>
+<div style="display: flex; gap: 16px; align-items: center; padding: 20px; background: #E3EDD9; border-radius: 24px;">
+<span style="width: 48px; height: 48px; border-radius: 24px; background: #FBF7EE; color: #2F6B3A; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></span>
+<span style="display: flex; flex-direction: column; gap: 2px;"><p class="h" style="font-size: 20px; color: #22432A;">Widget vaktinde değişiyor</p><span style="font-size: 14px; color: #2F4A2F;">Son 7 gün · 139 geçişin 138'i zamanında</span></span>
+</div>
+<p style="margin: 6px 8px 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: #6F6556;">Gün gün</p>
+<div style="background: #FBF7EE; border: 1px solid #E8DFCB; border-radius: 24px; overflow: hidden;">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
+<div class="row">
+<span style="width: 56px;">{{d.g}}</span>
+<span style="flex-grow: 1; color: #6F6556;">{{d.n}}</span>
+<span style="{{d.st}}">{{d.s}}</span>
+</div>
+</sc-for>
+</div>
+<div style="display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: 0 20px; background: #FBF7EE; border: 1px solid #E8DFCB; border-radius: 20px; font-size: 15px;">
+<span>Alarm izni</span><span style="color: #2F6B3A; font-weight: 600;">Verildi</span>
+</div>
+<p style="margin: 0 8px; font-size: 13px; line-height: 1.5; color: #6F6556;">Bu kayıt yalnızca telefonunda durur. Geri bildirim gönderirken istersen eklersin.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"baslik":{"editor":"enum","options":["Lora","Fraunces"],"default":"Lora"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const ok = 'color: #2F6B3A; font-weight: 600;';
+const late = 'color: #7A5A2E; font-weight: 600;';
+const days = [['15 Eki','20 geçiş','Zamanında',ok],['14 Eki','20 geçiş','Zamanında',ok],['13 Eki','20 geçiş','1 tanesi 12 dk geç',late],['12 Eki','20 geçiş','Zamanında',ok],['11 Eki','20 geçiş','Zamanında',ok],['10 Eki','19 geçiş','Zamanında',ok],['9 Eki','20 geçiş','Zamanında',ok]]
+.map(([g, n, s, st]) => ({ g, n, s, st }));
+return { hf: (this.props.baslik ?? 'Lora') === 'Fraunces' ? "'Fraunces'" : "'Lora'", days };
+}
+}
+</script>
+</body>
+</html>

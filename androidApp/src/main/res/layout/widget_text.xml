@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Widget yazısı (G-078): beyaz, belirgin koyu gölgeli; karlı sahnelerde de okunsun diye.
+    Glance yazısında gölge olmadığından klasik TextView gömülür. Boyut sp: sistem yazı boyutuna uyar.
+    Vakit yazısı (G-220): tek satır, sol altta; sığmazsa genişliğe göre 13sp → 9sp küçülür
+    (9sp geniş widget'ın dar sahne karesi için). 13sp geliştirici kararı (2026-10-19, önce 10sp); sp olduğu için sistem yazı boyutuyla büyür. "Allah kabul etsin" ayrı: widget_text_accepted.xml.
+    TalkBack açıklaması widget'ın kökünde; yazı ayrıca okunmasın diye erişilebilirlikten çıkarıldı.
+    Yazı kendi genişliğinde, bir çerçevenin içinde durur: koyu zemin açıkken (G-092) zemin yalnızca yazının
+    arkasına düşer. Sığmazsa çerçevenin genişliğine iner ve küçülür.
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:importantForAccessibility="no">
+
+    <TextView
+        android:id="@+id/widget_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="start"
+        android:autoSizeMaxTextSize="13sp"
+        android:autoSizeMinTextSize="9sp"
+        android:autoSizeStepGranularity="1sp"
+        android:autoSizeTextType="uniform"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="start"
+        android:importantForAccessibility="no"
+        android:maxLines="1"
+        android:shadowColor="#E6000000"
+        android:shadowDx="0"
+        android:shadowDy="1"
+        android:shadowRadius="6"
+        android:textColor="#FFFFFFFF"
+        android:textSize="13sp"
+        tools:ignore="SmallSp" />
+</FrameLayout>

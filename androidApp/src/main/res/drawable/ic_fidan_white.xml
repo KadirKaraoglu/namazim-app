@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Beyaz fidan simgesi (sahne widget.ındaki seri rozeti, gölgeli yazının yanında): gövde ve iki yaprak. Renk, kullanıldığı yerde verilir. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11.25,21L11.25,12.6C9.2,12.6 5,11.4 4.5,5.5C9.6,5.6 11.6,8.5 12,11.2C12.5,7.6 15,4.6 19.8,4.5C19.6,10.4 15.4,12.4 12.75,12.6L12.75,21Z" />
+</vector>

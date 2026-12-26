@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Geniş widget seri kartı: krem; köşe, çerçeve kalınlığı kadar dış köşeden küçük (Android 12 öncesi). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/namazim_cream" />
+    <corners android:radius="14dp" />
+</shape>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Aşama geçişleri tam zamanında (G-096); verilmezse esnek alarm. USE_EXACT_ALARM kullanılmaz (D-006). -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Yeniden başlatmadan sonra alarmları yeniden kurmak için (G-101). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- "Kıldım" dokunuşundaki kısa titreşim; ayarlardan kapatılabilir. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- "Konumumu bul": yalnızca yaklaşık konum, yalnızca kullanıcı dokununca istenir; arka plan konumu yok. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Bildirim çubuğunda vakit (G-231): isteğe bağlı; izin yalnızca ayar açılınca istenir (Android 13+). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- WorkManager ekliyor; ağ koşullu iş yok, uygulama ağa hiç bakmaz (G-158). -->
+    <uses-permission
+        android:name="android.permission.ACCESS_NETWORK_STATE"
+        tools:node="remove" />
+    <!-- Konum izni Play'de konum donanımını zorunlu sayar; konum isteğe bağlı (listeden seçilebilir). -->
+    <uses-feature
+        android:name="android.hardware.location"
+        android:required="false" />
+
+    <application
+        android:name=".NamazimApp"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Namazim">
+        <activity
+            android:exported="true"
+            android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <receiver
+            android:name=".widget.NamazimWidgetReceiver"
+            android:exported="true"
+            android:label="@string/widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/namazim_widget_info" />
+        </receiver>
+
+        <!-- Dönüm noktası ekranı (G-217); yalnızca widget dokunuşuyla açılır. -->
+        <!-- Kendi görevinde, son uygulamalarda görünmez; saydam açılır (kutlama yoksa iz bırakmadan kapanır). -->
+        <activity
+            android:name=".milestone.MilestoneActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:taskAffinity="com.kadir.namazim.milestone"
+            android:theme="@style/Theme.Namazim.Milestone" />
+
+        <receiver
+            android:name=".widget.StreakWidgetReceiver"
+            android:exported="true"
+            android:label="@string/streak_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/streak_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.WideWidgetReceiver"
+            android:exported="true"
+            android:label="@string/wide_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/wide_widget_info" />
+        </receiver>
+        <receiver
+            android:name=".widget.CombinedWidgetReceiver"
+            android:exported="true"
+            android:label="@string/combined_widget_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/combined_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".alarm.WidgetAlarmReceiver"
+            android:exported="false" />
+
+        <!-- Vakit satırı kaydırıldı (G-232); yalnızca kendi bildirimimizin silme Intent'i gönderir. -->
+        <receiver
+            android:name=".notification.StatusDismissReceiver"
+            android:exported="false" />
+
+        <!-- Dışa açık olması güvenli: dinlenen olayların hepsi yalnızca sistemin gönderebildiği korumalı yayınlar. -->
+        <receiver
+            android:name=".alarm.SystemEventsReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>
